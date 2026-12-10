@@ -3,13 +3,9 @@ onlyBuiltDependencies:
   - '@tailwindcss/oxide'
   - esbuild
 
-# Workers Builds では @swc/core の glibc 向けネイティブバイナリが見つからずにビルドが失敗した。
-# pnpm の libc 判定と実行時の判定が食い違ったとみて、glibc 版と musl 版の両方を入れる。
-supportedArchitectures:
-  os:
-    - current
-  cpu:
-    - current
-  libc:
-    - glibc
-    - musl
+overrides:
+  # @swc/core 1.16.12 以降はネイティブバイナリを圧縮した carrier になり、初回ロード時に
+  # キャッシュへ展開する。Workers Builds ではキャッシュ先（~/.cache と /tmp）の親ディレクトリの
+  # 権限チェックに通らず読み込みに失敗するため、carrier 導入前の版に固定する。
+  # slide-system が使う @vitejs/plugin-react-swc の要求は ^1.12.11。
+  '@swc/core': 1.16.2
