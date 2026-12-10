@@ -1,6 +1,4 @@
 onlyBuiltDependencies:
   - '@swc/core'
+  - '@tailwindcss/oxide'
   - esbuild
-
-overrides:
-  '@berlysia/vertical-writing-slide-system': link:../slide-system-for-vertical-writing
