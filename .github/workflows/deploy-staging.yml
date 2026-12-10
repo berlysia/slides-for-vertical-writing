@@ -29,14 +29,13 @@ jobs:
         uses: actions/checkout@eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871 # v4.2.1 (SHA固定)
 
       - name: Setup pnpm
+        # バージョンは package.json の packageManager に従う
         uses: pnpm/action-setup@v4 # v4最新版
-        with:
-          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@0a44ba7841725637a19e28fa30b79a866c81b0a6 # v4.0.4 (SHA固定)
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -44,6 +43,9 @@ jobs:
 
       - name: Build slides
         run: pnpm run build:all
+
+      - name: Build index page
+        run: pnpm run build:site
 
       - name: Copy demos into pages
         run: pnpm run copy:demos
