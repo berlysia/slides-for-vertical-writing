@@ -2,14 +2,17 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import matter from "gray-matter";
 
+export type SlideSource = "html" | "speakerdeck";
+
 export type SlideEntry = {
-  readonly name: string;
+  readonly source: SlideSource;
+  readonly href: string;
   readonly talkTitle: string;
   readonly eventTitle?: string;
   readonly description?: string;
   /** YYYY-MM-DD */
   readonly date: string;
-  readonly ogImagePath?: string;
+  readonly thumbnailUrl?: string;
 };
 
 const slidesDir = resolve(import.meta.dirname, "..", "..", "..", "slides");
@@ -39,7 +42,7 @@ function toDateString(value: unknown): string | undefined {
  * Decks without a `date` in their frontmatter (samples and VRT fixtures) are
  * still built, but are left out of the listing.
  */
-export function getSlides(): SlideEntry[] {
+export function getHtmlSlides(): SlideEntry[] {
   const entries: SlideEntry[] = [];
   for (const name of readdirSync(slidesDir)) {
     const dir = join(slidesDir, name);
@@ -55,15 +58,20 @@ export function getSlides(): SlideEntry[] {
 
     const title = typeof data.title === "string" ? data.title : name;
     entries.push({
-      name,
+      source: "html",
+      href: `/${name}/`,
       ...splitTitle(title),
       description:
         typeof data.description === "string" ? data.description : undefined,
       date,
-      ogImagePath: existsSync(join(dir, "ogp.png"))
+      thumbnailUrl: existsSync(join(dir, "ogp.png"))
         ? `/${name}/slide-assets/ogp.png`
         : undefined,
     });
   }
-  return entries.sort((a, b) => b.date.localeCompare(a.date));
+  return entries;
+}
+
+export function sortByDateDesc(entries: readonly SlideEntry[]): SlideEntry[] {
+  return [...entries].sort((a, b) => b.date.localeCompare(a.date));
 }

@@ -1,4 +1,5 @@
 import type { SlideEntry } from "../lib/slides";
+import { SourceBadge } from "./SourceBadge";
 
 function formatDate(date: string): string {
   return date.replaceAll("-", ".");
@@ -22,9 +23,9 @@ export function SlideCard({
           featured ? "tw:md:w-3/5" : ""
         }`}
       >
-        {slide.ogImagePath ? (
+        {slide.thumbnailUrl ? (
           <img
-            src={slide.ogImagePath}
+            src={slide.thumbnailUrl}
             alt=""
             width={1440}
             height={810}
@@ -40,6 +41,7 @@ export function SlideCard({
       </div>
       <div className="tw:flex tw:grow tw:flex-col tw:gap-2 tw:p-5">
         <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-x-3 tw:gap-y-1 tw:text-xs">
+          <SourceBadge source={slide.source} />
           <time
             dateTime={slide.date}
             className="tw:font-medium tw:tabular-nums tw:text-gray-500"
@@ -58,8 +60,11 @@ export function SlideCard({
           }`}
         >
           <a
-            href={`/${slide.name}/`}
+            href={slide.href}
             className="tw:text-ink tw:no-underline tw:after:absolute tw:after:inset-0 tw:group-hover:text-keyColor-700"
+            {...(slide.source === "speakerdeck"
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
           >
             {slide.talkTitle}
           </a>
