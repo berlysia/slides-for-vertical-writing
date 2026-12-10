@@ -2,3 +2,14 @@ onlyBuiltDependencies:
   - '@swc/core'
   - '@tailwindcss/oxide'
   - esbuild
+
+# Workers Builds では @swc/core の glibc 向けネイティブバイナリが見つからずにビルドが失敗した。
+# pnpm の libc 判定と実行時の判定が食い違ったとみて、glibc 版と musl 版の両方を入れる。
+supportedArchitectures:
+  os:
+    - current
+  cpu:
+    - current
+  libc:
+    - glibc
+    - musl
