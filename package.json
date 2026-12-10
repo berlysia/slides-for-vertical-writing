@@ -23,8 +23,9 @@
     "dev:site": "cd site && vite",
     "build:site": "cd site && vite build --mode client && vite build && rm -rf ../pages/.vite",
     "typecheck:site": "tsc -p site/tsconfig.json",
+    "build:deploy": "pnpm run build:all && pnpm run build:site && pnpm run copy:demos",
     "test": "echo \"no tests\" && exit 0",
-    "predeploy": "BASE_URL=https://slides.berlysia.net/ pnpm run build:all && pnpm run build:site && pnpm run copy:demos",
+    "predeploy": "BASE_URL=https://slides.berlysia.net/ pnpm run build:deploy",
     "copy:demos": "rm -rf pages/demos && cp -R demos pages/demos",
     "deploy": "wrangler deploy",
     "serve:current": "pnpm run build:current && pnpm exec serve pages",
@@ -46,7 +47,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "5.9.2",
     "vite": "7.3.7",
-    "wrangler": "^4.38.0"
+    "wrangler": "^4.172.1"
   },
   "packageManager": "pnpm@10.16.0"
 }
