@@ -3,10 +3,14 @@ import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { SlideCard } from "../components/SlideCard";
 import { SITE_DESCRIPTION } from "../constant";
-import { getSlides } from "../lib/slides";
+import { getHtmlSlides, sortByDateDesc } from "../lib/slides";
+import { getSpeakerDeckSlides } from "../lib/speakerdeck";
 
-export default createRoute((c) => {
-  const slides = getSlides();
+export default createRoute(async (c) => {
+  const slides = sortByDateDesc([
+    ...getHtmlSlides(),
+    ...(await getSpeakerDeckSlides()),
+  ]);
   return c.render(
     <>
       <Header />
