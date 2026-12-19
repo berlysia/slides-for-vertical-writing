@@ -31,7 +31,11 @@ function SlidesIcon() {
     >
       <rect x="1.75" y="2.25" width="12.5" height="8.5" rx="1" />
       <path d="M8 10.75v3M5.5 13.75h5" />
-      <path d="M6.75 4.75 10 6.5l-3.25 1.75z" fill="currentColor" stroke="none" />
+      <path
+        d="M6.75 4.75 10 6.5l-3.25 1.75z"
+        fill="currentColor"
+        stroke="none"
+      />
     </svg>
   );
 }

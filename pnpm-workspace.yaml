@@ -1,6 +1,6 @@
 onlyBuiltDependencies:
-  - '@swc/core'
-  - '@tailwindcss/oxide'
+  - "@swc/core"
+  - "@tailwindcss/oxide"
   - esbuild
 
 overrides:
@@ -8,4 +8,4 @@ overrides:
   # キャッシュへ展開する。Workers Builds ではキャッシュ先（~/.cache と /tmp）の親ディレクトリの
   # 権限チェックに通らず読み込みに失敗するため、carrier 導入前の版に固定する。
   # slide-system が使う @vitejs/plugin-react-swc の要求は ^1.12.11。
-  '@swc/core': 1.16.2
+  "@swc/core": 1.16.2
