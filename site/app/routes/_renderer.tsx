@@ -27,7 +27,11 @@ export default jsxRenderer(({ children, title, description }) => {
         <meta name="Hatena::Bookmark" content="nocomment" />
         <link rel="author" href="https://www.hatena.ne.jp/berlysia/" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin=""
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New&display=swap"
           rel="stylesheet"
